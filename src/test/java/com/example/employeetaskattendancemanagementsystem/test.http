@@ -1,0 +1,275 @@
+############################################################
+### EMPLOYEE TASK & ATTENDANCE MANAGEMENT SYSTEM
+### Spring Boot + MySQL + JWT Authentication
+############################################################
+
+@host=http://localhost:8080
+
+############################################################
+##################### AUTH MODULE ###########################
+############################################################
+
+### Register User
+### Purpose: Create a new user account
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "username":"anusha",
+  "password":"12345"
+}
+
+###
+
+### Login User
+### Purpose: Authenticate user
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "username":"anusha",
+  "password":"12345"
+}
+
+############################################################
+################### EMPLOYEE MODULE #########################
+############################################################
+
+### Add Employee
+### Purpose: Create a new Employee
+POST {{host}}/employees
+Content-Type: application/json
+
+{
+  "employeeName":"Anusha",
+  "email":"anusha@gmail.com",
+  "department":"IT",
+  "designation":"Software Engineer"
+}
+
+###
+### Expected Output:
+### {
+###   "employeeId":2,
+###   "employeeName":"Anusha",
+###   "email":"anusha@gmail.com",
+###   "department":"IT",
+###   "designation":"Software Engineer"
+### }
+
+############################################################
+
+### Get All Employees
+### Purpose: Fetch all employee records
+GET {{host}}/employees
+
+###
+### Browser URL:
+### http://localhost:8080/employees
+
+############################################################
+
+### Get Employee By Id
+### Purpose: Fetch employee details by ID
+GET {{host}}/employees/2
+
+###
+### Browser URL:
+### http://localhost:8080/employees/2
+
+############################################################
+
+### Update Employee
+### Purpose: Update Employee Details
+PUT {{host}}/employees
+Content-Type: application/json
+
+{
+  "employeeId":2,
+  "employeeName":"Anusha",
+  "email":"anusha@gmail.com",
+  "department":"IT",
+  "designation":"Senior Software Engineer"
+}
+
+###
+### Expected Output:
+### Employee updated successfully
+
+############################################################
+
+### Delete Employee
+### Purpose: Delete Employee
+DELETE {{host}}/employees/2
+
+###
+### Expected Output:
+### Employee deleted successfully
+
+############################################################
+###################### TASK MODULE ##########################
+############################################################
+
+### Add Task
+### Purpose: Assign a new Task to Employee
+POST {{host}}/tasks
+Content-Type: application/json
+
+{
+  "employee":{
+    "employeeId":2
+  },
+  "taskName":"Spring Boot Project",
+  "description":"Complete CRUD APIs",
+  "deadline":"2026-08-10",
+  "status":"Pending"
+}
+
+###
+### Expected Output:
+### {
+###   "taskId":3,
+###   "status":"Pending"
+### }
+
+############################################################
+
+### Get All Tasks
+### Purpose: Fetch all Tasks
+GET {{host}}/tasks
+
+###
+### Browser URL:
+### http://localhost:8080/tasks
+
+############################################################
+
+### Get Task By Id
+### Purpose: Fetch Task using Task ID
+GET {{host}}/tasks/3
+
+###
+### Browser URL:
+### http://localhost:8080/tasks/3
+
+############################################################
+
+### Update Task
+### Purpose: Update Task Details
+PUT {{host}}/tasks
+Content-Type: application/json
+
+{
+  "taskId":3,
+  "employee":{
+    "employeeId":2
+  },
+  "taskName":"Spring Boot Project Updated",
+  "description":"Complete Employee Management Project",
+  "deadline":"2026-08-15",
+  "status":"Completed"
+}
+
+###
+### Expected Output:
+### Task updated successfully
+
+############################################################
+
+### Delete Task
+### Purpose: Delete Task
+DELETE {{host}}/tasks/3
+
+###
+### Expected Output:
+### Task deleted successfully
+
+############################################################
+################### ATTENDANCE MODULE #######################
+############################################################
+
+### Add Attendance
+### Purpose: Mark Employee Attendance
+POST {{host}}/attendances
+Content-Type: application/json
+
+{
+  "employee":{
+    "employeeId":2
+  },
+  "attendanceDate":"2026-07-29",
+  "status":"Present"
+}
+
+###
+### Expected Output:
+### {
+###   "attendanceId":2,
+###   "status":"Present"
+### }
+
+############################################################
+
+### Get All Attendances
+### Purpose: Fetch all Attendance Records
+GET {{host}}/attendances
+
+###
+### Browser URL:
+### http://localhost:8080/attendances
+
+############################################################
+
+### Get Attendance By Id
+### Purpose: Fetch Attendance using Attendance ID
+GET {{host}}/attendances/2
+
+###
+### Browser URL:
+### http://localhost:8080/attendances/2
+
+############################################################
+
+### Update Attendance
+### Purpose: Update Attendance Status
+PUT {{host}}/attendances
+Content-Type: application/json
+
+{
+  "attendanceId":2,
+  "employee":{
+    "employeeId":2
+  },
+  "attendanceDate":"2026-07-30",
+  "status":"Absent"
+}
+
+###
+### Expected Output:
+### Attendance updated successfully
+
+############################################################
+
+### Delete Attendance
+### Purpose: Delete Attendance Record
+DELETE {{host}}/attendances/2
+
+###
+### Expected Output:
+### Attendance deleted successfully
+
+############################################################
+################### BROWSER DEMO LINKS ######################
+############################################################
+
+### Employee APIs
+### http://localhost:8080/employees
+### http://localhost:8080/employees/2
+
+### Task APIs
+### http://localhost:8080/tasks
+### http://localhost:8080/tasks/3
+
+### Attendance APIs
+### http://localhost:8080/attendances
+### http://localhost:8080/attendances/2
